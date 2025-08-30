@@ -1,2 +1,71 @@
-# create-screenshot-of-chat-record
-Simply copy and paste conversations between users and agents (herein called "pets") into the dialog box, and the system will automatically generate WeChat-style chat history interface images. It also supports uploading chat avatars and background images, with the generated results available for download as image files.
+# 微信聊天截图生成器
+
+这是一个将聊天记录转换为微信风格聊天截图的网页工具。
+
+## 功能特点
+
+- 支持用户名和宠物名自定义
+- 自动识别中文冒号"："格式的聊天记录
+- 生成微信风格的聊天界面预览
+- 支持PNG/JPG格式导出
+- 兼容IE浏览器（通过右键另存为方式）
+
+## 使用方法
+
+1. 输入用户名和宠物名
+2. 在聊天记录文本框中粘贴聊天内容，格式为：
+   ```
+   用户名：消息内容
+   宠物名：消息内容
+   用户名：消息内容
+   ```
+3. 点击"生成预览"查看效果
+4. 选择导出格式（PNG或JPG）
+5. 点击"下载图片"保存
+
+## IE浏览器兼容性说明
+
+由于IE浏览器对现代Web API支持有限，如果遇到"html2canvas is not defined"错误，请按以下步骤操作：
+
+### 方法1：手动下载库文件
+1. 访问 https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js
+2. 右键选择"另存为"
+3. 保存为 `html2canvas.min.js` 文件到当前目录
+4. 刷新页面重试
+
+### 方法2：使用现代浏览器
+推荐使用Chrome、Edge或Firefox浏览器，这些浏览器对现代Web技术支持更好。
+
+### 方法3：本地服务器
+如果直接从文件打开有问题，可以使用本地服务器：
+```bash
+# 使用Python（如果已安装）
+python -m http.server 8000
+
+# 使用Node.js（如果已安装）
+npx http-server
+```
+
+然后在浏览器中访问 `http://localhost:8000`
+
+## 文件结构
+
+- `index.html` - 主页面
+- `styles.css` - 样式文件
+- `script.js` - 主要功能脚本
+- `html2canvas.min.js` - 图片生成库（需要手动下载）
+
+## 注意事项
+
+- 聊天记录必须使用中文冒号"："，不支持英文冒号":"
+- 宠物消息显示在左侧，用户消息显示在右侧
+- IE浏览器导出时会打开新窗口，需要右键另存为
+- 建议使用现代浏览器获得最佳体验
+
+## 技术实现
+
+- 使用html2canvas库将DOM转换为图片
+- 支持高分辨率导出（2x缩放）
+- 自动检测浏览器类型并提供相应的下载方案
+- 响应式设计，支持不同屏幕尺寸
+
